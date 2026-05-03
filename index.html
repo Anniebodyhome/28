@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Poland 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #B8924A;
+  --gold-light: #E8D5A3;
+  --dark: #1C1812;
+  --cream: #FAF8F4;
+  --white: #FFFFFF;
+  --text: #2d2820;
+  --muted: #8a7e6e;
+  --border: #E8E0D0;
+  --nav-h: 64px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif TC', serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 100px;
+  padding: 6px 6px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+  white-space: nowrap;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: #444444;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 9px 16px;
+  border-radius: 100px;
+  transition: all 0.25s;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: rgba(255,255,255,0.88);
+  color: #111111;
+}
+
+@media (max-width: 768px) {
+  /* 1. 修正外層容器：給予固定高度，並允許內容溢出顯示（避免切到導覽列） */
+  .banner {
+    height: 350px !important; /* 直接給固定高度，這對手機版最穩定 */
+    position: relative !important;
+    overflow: visible !important; 
+    margin-bottom: 20px;
+  }
+
+  /* 2. 修正圖片：填滿 350px 的區域，且不留白 */
+  .banner-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* 滿版裁切，消除灰色留白 */
+    object-position: center center !important;
+    display: block !important;
+  }
+
+  /* 3. 修正導覽列：重新置中並浮在最上方 */
+  .navbar {
+    position: absolute !important;
+    top: 20px !important;       /* 距離頂部高度 */
+    left: 50% !important;        /* 靠左 50% */
+    transform: translateX(-50%) !important; /* 向左位移自己的一半，達成完美置中 */
+    width: 95% !important;       /* 寬度佔手機螢幕 95% */
+    display: flex !important;
+    justify-content: center !important;
+    gap: 5px !important;         /* 縮小按鈕間距 */
+    z-index: 9999 !important;
+    white-space: nowrap !important; /* 避免按鈕換行 */
+  }
+
+  /* 4. 微調導覽列按鈕大小，避免太擠 */
+  .nav-btn {
+    padding: 6px 8px !important;
+    font-size: 12px !important;
+    color: #444444 !important;
+  }
+}
+/* ── BANNER ── */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+.banner-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.banner-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.22) 0%,
+    rgba(0,0,0,0.02) 45%,
+    rgba(0,0,0,0.55) 100%
+  );
+}
+
+.banner-content {
+  position: absolute;
+  bottom: clamp(40px, 8vw, 80px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #fff;
+  width: 90%;
+}
+
+.banner-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(13px, 2vw, 16px);
+  letter-spacing: 0.4em;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeUp 1s 0.2s forwards;
+}
+
+.banner-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 14vw, 110px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  opacity: 0;
+  animation: fadeUp 1s 0.4s forwards;
+}
+
+.banner-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(13px, 2vw, 15px);
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.7);
+  margin-top: 16px;
+  opacity: 0;
+  animation: fadeUp 1s 0.6s forwards;
+}
+
+/* ── INTRO ── */
+.intro {
+  text-align: center;
+  padding: clamp(56px, 10vw, 96px) 24px clamp(40px, 8vw, 72px);
+  background: var(--cream);
+}
+
+.eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.intro-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4.5vw, 40px);
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.6;
+  max-width: 640px;
+  margin: 0 auto 14px;
+}
+
+.intro-sub {
+  font-size: clamp(13px, 2vw, 15px);
+  color: var(--muted);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+}
+
+.gold-line {
+  width: 44px; height: 1px;
+  background: var(--gold);
+  margin: 28px auto 0;
+}
+
+/* ── CARDS ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background: #f0ede8;
+        font-family: 'DM Sans', sans-serif;
+        min-height: 100vh;
+        padding: 3rem 1.5rem;
+    }
+
+    /* =============================================
+       響應式網格容器：根據螢幕寬度自動調整列數
+       ============================================= */
+    .cards-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* 預設手機：1排1個 */
+        gap: 2rem; /* 卡片之間的間距 */
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    /* 平板顯示：2排一個 (螢幕大於 768px 時) */
+    @media (min-width: 768px) {
+        .cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    /* 電腦顯示：3排一個 (螢幕大於 1024px 時) */
+    @media (min-width: 1024px) {
+        .cards-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    /* =============================
+       卡片容器：寬度改為 100% 以適應網格
+       ============================= */
+    .card {
+        width: 100%; /* 讓網格決定寬度 */
+        max-width: 400px; /* 避免在極大螢幕下過寬 */
+        justify-self: center; /* 居中對齊 */
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(0, 0, 0, 0.07);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* 上方照片區保持比例 */
+    .card-img-wrap {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+    }
+
+    .card-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 70%;
+        display: block;
+    }
+
+    /* 漸層遮罩 */
+    .card-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.05) 50%, transparent 100%);
+    }
+
+    /* 右下角按鈕 (改為 a 標籤樣式) */
+    .card-img-btn {
+        position: absolute;
+        bottom: 12px;
+        right: 14px;
+        background: rgba(50, 50, 50, 0.82);
+        color: #fff !important;
+        text-decoration: none;
+        border-radius: 50px;
+        padding: 8px 18px;
+        font-size: 13px;
+        font-family: 'Urbanist', sans-serif;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+    .card-img-btn:hover { background: rgba(30, 30, 30, 0.92); }
+
+    /* 卡片圖片上的文字 */
+    .card-img-text {
+        position: absolute;
+        bottom: 12px;
+        left: 14px;
+        color: #fff;
+    }
+    .card-img-text .title {
+        font-family: 'Playfair Display', serif;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+    .card-img-text .subtitle {
+        font-family: 'Urbanist', sans-serif;
+        font-size: 11px;
+        opacity: 0.85;
+        margin-top: 2px;
+        letter-spacing: 0.08em;
+    }
+
+    /* 右上角badge */
+    .card-img-badge {
+        position: absolute;
+        top: 12px;
+        left: 14px;
+        background: rgba(184,146,74,0.9);
+        color: #fff;
+        font-family: 'Urbanist', sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 50px;
+    }
+
+    /* 下方資訊區 */
+    .card-body { padding: 16px 18px 20px; }
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 11px;
+    }
+
+    .info-icon { width: 18px; height: 18px; flex-shrink: 0; color: #888; }
+    .info-label { font-size: 11px; color: #999; text-transform: uppercase; }
+    .info-value { font-size: 13px; color: #222; line-height: 1.6; }
+    .divider { border: none; border-top: 0.5px solid #e5e5e5; margin: 12px 0; }
+
+    .notice {
+        background: #faf3e0;
+        border-left: 3px solid #c8a84b;
+        padding: 9px 12px;
+        font-size: 12px;
+        color: #6b5a2a;
+        border-radius: 0 8px 8px 0;
+    }
+
+    /* 手機版微調：針對極小螢幕 (如 iPhone SE) 縮小邊距 */
+    @media (max-width: 350px) {
+        body { padding: 1.5rem 1rem; }
+        .card-img-text .title { font-size: 15px; }
+    }
+
+/* ── SECTION PAGES (transport, hotel, itinerary, notes) ── */
+.info-section {
+  display: none;
+  padding: clamp(32px, 6vw, 72px) clamp(20px, 6vw, 80px);
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 60vh;
+}
+
+.info-section.visible { display: block; }
+
+.section-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 40px;
+}
+
+.section-tag {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* TRANSPORT */
+.flight-block {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 28px 28px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+
+.flight-block-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flight-icon { font-size: 18px; }
+
+.flight-leg {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.flight-leg:last-child { margin-bottom: 0; }
+
+.airport {
+  text-align: center;
+  min-width: 70px;
+}
+
+.airport-code {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: 0.04em;
+}
+
+.airport-time {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.flight-line {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 12px;
+  min-width: 120px;
+}
+
+.flight-airline {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+.flight-arrow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.arrow-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.arrow-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin: 0 4px;
+}
+
+.arrow-tip { color: var(--gold); font-size: 14px; }
+
+.flight-duration {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.08em;
+}
+
+.transfer-badge {
+  background: #FFF8ED;
+  border: 1px solid #F0D89A;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: #7A5C1A;
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.train-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.train-icon-wrap {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, #2563EB11, #2563EB22);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.train-info { flex: 1; }
+.train-route {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+}
+.train-meta { font-size: 12px; color: var(--muted); margin-top: 3px; letter-spacing: 0.06em; }
+
+.train-time {
+  text-align: right;
+}
+.train-time-main { font-size: 15px; font-weight: 500; color: var(--dark); }
+.train-time-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ACCOMMODATION */
+.hotel-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 26px 26px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.hotel-num {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.hotel-body { flex: 1; min-width: 200px; }
+
+.hotel-city {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.hotel-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.hotel-addr {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+
+.hotel-dates {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hotel-date-item { }
+.hotel-date-label { font-size: 10px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+.hotel-date-val { font-size: 13px; font-weight: 500; color: var(--dark); }
+
+/* ITINERARY */
+.day-block {
+  margin-bottom: 32px;
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.day-header {
+  padding: 18px 24px;
+  background: #F5F0E8;
+  color: var(--dark);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.day-header:hover { background: #EDE7D9; }
+
+.day-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.day-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+  color: var(--dark);
+}
+
+.day-date {
+  font-size: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.day-chevron {
+  color: var(--gold);
+  font-size: 12px;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.day-header.open .day-chevron { transform: rotate(180deg); }
+
+.day-body {
+  display: none;
+  padding: 22px 24px;
+}
+
+.day-body.open { display: block; }
+
+.spot-list { list-style: none; margin-bottom: 20px; }
+
+.spot-item {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+
+.spot-item:last-child { border-bottom: none; }
+
+.spot-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.spot-content { flex: 1; }
+.spot-name { font-size: 14px; font-weight: 500; color: var(--dark); margin-bottom: 2px; }
+.spot-meta { font-size: 11px; color: var(--muted); line-height: 1.6; }
+.spot-ticket {
+  display: inline-block;
+  background: #FFF8ED;
+  border: 1px solid #F0D89A;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 10px;
+  color: #7A5C1A;
+  margin-top: 4px;
+}
+
+.map-btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #fff !important;
+  text-decoration: none;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 50px;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+  transition: background 0.2s;
+}
+.map-btn:hover { background: #9a7a38; }
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  padding: 4px 6px 4px 4px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.meal-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.meal-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #F5F3EE;
+  border-radius: 10px;
+  padding: 8px 12px;
+  flex: 1;
+  min-width: 130px;
+}
+
+.meal-icon { font-size: 14px; }
+
+.meal-info { }
+.meal-type { font-size: 10px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+.meal-name { font-size: 12px; font-weight: 500; color: var(--dark); }
+
+.transport-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #EEF2FF;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: #3730A3;
+  margin-top: 8px;
+}
+
+/* NOTES */
+.note-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 24px 26px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+}
+
+.note-icon { font-size: 22px; margin-bottom: 10px; }
+.note-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 10px; }
+.note-body { font-size: 14px; line-height: 1.85; color: #444; font-weight: 300; }
+
+/* MODAL */
+.modal-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(15,10,5,0.72);
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open { display: flex; animation: fadeIn 0.25s; }
+
+.modal {
+  background: var(--cream);
+  border-radius: 22px;
+  overflow: hidden;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.35);
+  animation: slideUp 0.38s cubic-bezier(.22,.68,0,1.2);
+  position: relative;
+}
+
+.modal-hero {
+  width: 100%; height: clamp(200px, 35vw, 300px);
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: rgba(255,255,255,0.92);
+  border: none;
+  border-radius: 50%;
+  width: 36px; height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--dark);
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.modal-close:hover { background: #fff; }
+
+.modal-body {
+  padding: clamp(24px, 4vw, 40px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-tag-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.modal-title { font-family: 'Playfair Display', serif; font-size: clamp(22px, 4vw, 30px); font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+.modal-loc { font-size: 12px; color: var(--muted); letter-spacing: 0.15em; margin-bottom: 22px; }
+.modal-divider { width: 36px; height: 1px; background: var(--gold); margin-bottom: 20px; }
+.modal-desc { font-size: 14px; line-height: 1.9; color: #444; font-weight: 300; }
+
+.modal-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 480px) { .modal-facts { grid-template-columns: 1fr; } }
+
+.fact {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--gold);
+}
+
+.fact-lbl { font-size: 10px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
+.fact-val { font-size: 13px; font-weight: 500; color: var(--dark); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* Scroll-linked fade-in for cards */
+.fade-in { opacity:0; transform:translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+.fade-in.visible { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a class="nav-logo" onclick="showSection('home', null)">
+    <img src="logo-image.jpg" alt="Logo" style="height:28px;width:28px;border-radius:50%;object-fit:cover;vertical-align:middle;">
+  </a>
+  <button class="nav-btn active" onclick="showSection('home', this)">首頁</button>
+  <button class="nav-btn" onclick="showSection('transport', this)">交通資訊</button>
+  <button class="nav-btn" onclick="showSection('hotel', this)">住宿資訊</button>
+  <button class="nav-btn" onclick="showSection('itinerary', this)">每日行程</button>
+  <button class="nav-btn" onclick="showSection('notes', this)">注意事項</button>
+</nav>
+
+<!-- ========== HOME ========== -->
+<div id="page-home">
+
+  <!-- BANNER -->
+  <section class="banner">
+    <img src="poland-banner.jpg" alt="波蘭家族旅遊" class="banner-img">
+    <div class="banner-overlay"></div>
+    <div class="banner-content"></div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="eyebrow"></div>
+    <h2 class="intro-headline">一趟旅程，聯繫了全家的距離。<br>這次，我們一起前往波蘭吧！</h2>
+    <div class="gold-line"></div>
+  </section>
+
+  <!-- CARDS -->
+ <!-- CARDS SECTION 開始 -->
+ <section class="cards-section">
+        <div class="cards-grid">
+
+            <!-- 卡片 1 -->
+            <div class="card">
+                <div class="card-img-wrap">
+                    <img src="auschwitz-birkenau-image.jpg" alt="奧斯威辛集中營" />
+                    <div class="card-img-overlay"></div>
+                    <div class="card-img-badge">世界遺產</div>
+                    <div class="card-img-text">
+                        <p class="title">奧斯威辛－比克瑙集中營</p>
+                        <p class="subtitle">Auschwitz, Poland</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Auschwitz" target="_blank" class="card-img-btn">導航前往</a>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                        <div>
+                            <div class="info-label">地址</div>
+                            <div class="info-value">ul. Więźniów Oświęcimia 20, 波蘭</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        <div>
+                            <div class="info-label">開放時間</div>
+                            <div class="info-value">每日 08:00 – 18:00</div>
+                        </div>
+                    </div>
+                    <hr class="divider" />
+                    <div class="notice"> 此地為二戰期間納粹德國滅絕猶太人的主要場所，估計約110萬人在此遇難。</div>
+                </div>
+            </div>
+
+            <!-- 卡片 2 -->
+            <div class="card">
+                <div class="card-img-wrap">
+                    <img src="wieliczka_salt_mine-image.jpg" alt="維利奇卡鹽礦" />
+                    <div class="card-img-overlay"></div>
+                    <div class="card-img-badge">世界遺產</div>
+                    <div class="card-img-text">
+                        <p class="title">維利奇卡鹽礦</p>
+                        <p class="subtitle">Wieliczka, Poland</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Wieliczka+Salt+Mine" target="_blank" class="card-img-btn">導航前往</a>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                        <div>
+                            <div class="info-label">地址</div>
+                            <div class="info-value">Daniłowicza 10, 32-020 Wieliczka</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        <div>
+                            <div class="info-label">開放時間</div>
+                            <div class="info-value">每日 09:00 – 17:00</div>
+                        </div>
+                    </div>
+                    <hr class="divider" />
+                    <div class="notice"> 從13世紀一直開採至2007年，是全世界最古老且運作時間最長的鹽礦之一。</div>
+                </div>
+            </div>
+
+            <!-- 卡片 3 -->
+            <div class="card">
+                <div class="card-img-wrap">
+                    <img src="malbork-castle-image.jpg" alt="馬爾堡城堡" />
+                    <div class="card-img-overlay"></div>
+                    <div class="card-img-badge">世界遺產</div>
+                    <div class="card-img-text">
+                        <p class="title">馬爾堡城堡</p>
+                        <p class="subtitle">Malbork, Poland</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Malbork+Castle" target="_blank" class="card-img-btn">導航前往</a>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                        <div>
+                            <div class="info-label">地址</div>
+                            <div class="info-value">Starościńska 1, Malbork</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        <div>
+                            <div class="info-label">開放時間</div>
+                            <div class="info-value">09:00 – 20:00（旺季）</div>
+                        </div>
+                    </div>
+                    <hr class="divider" />
+                    <div class="notice"> 馬爾堡城堡是全世界最大的磚砌城堡。</div>
+                </div>
+            </div>
+
+            <!-- 卡片 4 -->
+            <div class="card">
+                <div class="card-img-wrap">
+                    <img src="st_mary_s_basilica-image.jpg" alt="聖母聖殿" />
+                    <div class="card-img-overlay"></div>
+                    <div class="card-img-badge">宗教景點</div>
+                    <div class="card-img-text">
+                        <p class="title">聖母聖殿</p>
+                        <p class="subtitle">Kraków, Poland</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=St+Mary+Basilica+Krakow" target="_blank" class="card-img-btn">導航前往</a>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                        <div>
+                            <div class="info-label">地址</div>
+                            <div class="info-value">plac Mariacki 5, Kraków</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        <div>
+                            <div class="info-label">開放時間</div>
+                            <div class="info-value">11:30 – 18:00</div>
+                        </div>
+                    </div>
+                    <hr class="divider" />
+                    <div class="notice"> 每小時整點有號角手從塔頂吹奏，紀念古代守城哨兵。</div>
+                </div>
+            </div>
+
+            <!-- 卡片 5 -->
+            <div class="card">
+                <div class="card-img-wrap">
+                    <img src="holy_cross_church-image.jpg" alt="聖十字教堂" />
+                    <div class="card-img-overlay"></div>
+                    <div class="card-img-badge">宗教景點</div>
+                    <div class="card-img-text">
+                        <p class="title">聖十字教堂</p>
+                        <p class="subtitle">Warszawa, Poland</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Holy+Cross+Church+Warsaw" target="_blank" class="card-img-btn">導航前往</a>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                        <div>
+                            <div class="info-label">地址</div>
+                            <div class="info-value">Krakowskie Przedmieście 3, Warszawa</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        <div>
+                            <div class="info-label">開放時間</div>
+                            <div class="info-value">06:00 – 20:00</div>
+                        </div>
+                    </div>
+                    <hr class="divider" />
+                    <div class="notice"> 蕭邦的心臟安葬於此，是華沙最具象徵意義的教堂之一。</div>
+                </div>
+            </div>
+
+            <!-- 卡片 6 -->
+            <div class="card">
+                <div class="card-img-wrap">
+                    <img src="st_mary_s_church-imgae.jpg" alt="聖母瑪利亞教堂" />
+                    <div class="card-img-overlay"></div>
+                    <div class="card-img-badge">宗教景點</div>
+                    <div class="card-img-text">
+                        <p class="title">聖母瑪利亞教堂</p>
+                        <p class="subtitle">Gdańsk, Poland</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=St+Mary+Church+Gdansk" target="_blank" class="card-img-btn">導航前往</a>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                        <div>
+                            <div class="info-label">地址</div>
+                            <div class="info-value">Podkramarska 5, Gdańsk</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        <div>
+                            <div class="info-label">開放時間</div>
+                            <div class="info-value">08:00 – 17:00</div>
+                        </div>
+                    </div>
+                    <hr class="divider" />
+                    <div class="notice"> 波羅的海沿岸最大磚造教堂，可容納25000名信眾。</div>
+                </div>
+            </div>
+
+  </section>
+</div><!-- end page-home -->
+
+<!-- ========== TRANSPORT ========== -->
+<div id="page-transport" style="display:none">
+<div class="info-section visible">
+  <div class="section-header">
+    <div class="section-tag">Transportation</div>
+    <h2 class="section-title">交通資訊</h2>
+  </div>
+
+  <h3 style="font-family:Playfair Display,serif;font-size:20px;margin-bottom:18px;color:var(--dark)">去程 · 2026/06/13（六）</h3>
+
+  <div class="flight-block">
+    <div class="flight-block-title"><span class="flight-icon"></span> 中華航空 CI81</div>
+    <div class="flight-leg">
+      <div class="airport">
+        <div class="airport-code">TPE</div>
+        <div class="airport-time">08:20<br><small>航廈 1</small></div>
+      </div>
+      <div class="flight-line">
+        <div class="flight-airline">CI 81 · 15h 10m</div>
+        <div class="flight-arrow">
+          <div class="arrow-line"></div>
+          <div class="arrow-dot"></div>
+          <div class="arrow-tip">›</div>
+        </div>
+        <div class="flight-duration">直飛</div>
+      </div>
+      <div class="airport">
+        <div class="airport-code">LHR</div>
+        <div class="airport-time">16:30<br><small>航廈 3</small></div>
+      </div>
+    </div>
+    <div class="transfer-badge">轉機時間僅 1 小時 40 分，抵達後請立即移往 <strong>航廈 2</strong></div>
+    <div class="flight-block-title" style="margin-top:16px"><span class="flight-icon"></span> 波蘭航空 LO280</div>
+    <div class="flight-leg">
+      <div class="airport">
+        <div class="airport-code">LHR</div>
+        <div class="airport-time">18:10<br><small>航廈 2</small></div>
+      </div>
+      <div class="flight-line">
+        <div class="flight-airline">LO 280 · 2h 35m</div>
+        <div class="flight-arrow">
+          <div class="arrow-line"></div>
+          <div class="arrow-dot"></div>
+          <div class="arrow-tip">›</div>
+        </div>
+        <div class="flight-duration">直飛</div>
+      </div>
+      <div class="airport">
+        <div class="airport-code">WAW</div>
+        <div class="airport-time">21:45<br><small>航廈 A</small></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:Playfair Display,serif;font-size:20px;margin:32px 0 18px;color:var(--dark)">境內移動</h3>
+
+  <div class="train-card">
+    <div class="train-info">
+      <div class="train-route">華沙 → 克拉科夫</div>
+      <div class="train-meta">EIP 5300 · 2026/06/16（二）</div>
+    </div>
+    <div class="train-time">
+      <div class="train-time-main">08:40 → 11:37</div>
+      <div class="train-time-sub">約 2 小時 57 分</div>
+    </div>
+  </div>
+
+  <div class="train-card">
+    <div class="train-info">
+      <div class="train-route">克拉科夫 → 格但斯克</div>
+      <div class="train-meta">Ryanair FR237 · 2026/06/19（五）</div>
+    </div>
+    <div class="train-time">
+      <div class="train-time-main">19:10 → 20:20</div>
+      <div class="train-time-sub">約 1 小時 10 分</div>
+    </div>
+  </div>
+
+  <div class="train-card">
+    <div class="train-info">
+      <div class="train-route">格但斯克 → 華沙</div>
+      <div class="train-meta">EIP 5306 · 2026/06/22（一）</div>
+    </div>
+    <div class="train-time">
+      <div class="train-time-main">14:55 → 17:31</div>
+      <div class="train-time-sub">約 2 小時 36 分</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:Playfair Display,serif;font-size:20px;margin:32px 0 18px;color:var(--dark)">回程 · 2026/06/23（二）</h3>
+
+  <div class="flight-block">
+    <div class="flight-block-title"><span class="flight-icon"></span> 波蘭航空 LO223</div>
+    <div class="flight-leg">
+      <div class="airport">
+        <div class="airport-code">WAW</div>
+        <div class="airport-time">07:15<br><small>航廈 A</small></div>
+      </div>
+      <div class="flight-line">
+        <div class="flight-airline">LO 223 · 1h 20m</div>
+        <div class="flight-arrow">
+          <div class="arrow-line"></div>
+          <div class="arrow-dot"></div>
+          <div class="arrow-tip">›</div>
+        </div>
+        <div class="flight-duration">直飛</div>
+      </div>
+      <div class="airport">
+        <div class="airport-code">VIE</div>
+        <div class="airport-time">08:35<br><small>航廈 3</small></div>
+      </div>
+    </div>
+    <div class="transfer-badge" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF">轉機時間充裕：2 小時 50 分（航廈 3 → 1A）</div>
+    <div class="flight-block-title" style="margin-top:16px"><span class="flight-icon"></span> 中華航空 CI64</div>
+    <div class="flight-leg">
+      <div class="airport">
+        <div class="airport-code">VIE</div>
+        <div class="airport-time">11:25<br><small>航廈 1A</small></div>
+      </div>
+      <div class="flight-line">
+        <div class="flight-airline">CI 64 · 12h 05m</div>
+        <div class="flight-arrow">
+          <div class="arrow-line"></div>
+          <div class="arrow-dot"></div>
+          <div class="arrow-tip">›</div>
+        </div>
+        <div class="flight-duration">直飛</div>
+      </div>
+      <div class="airport">
+        <div class="airport-code">TPE</div>
+        <div class="airport-time">05:30+1<br><small>航廈 1</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========== HOTEL ========== -->
+<div id="page-hotel" style="display:none">
+<div class="info-section visible">
+  <div class="section-header">
+    <div class="section-tag">Accommodation</div>
+    <h2 class="section-title">住宿資訊</h2>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-num">1</div>
+    <div class="hotel-body">
+      <div class="hotel-city">華沙 · Warsaw</div>
+      <div class="hotel-name">4th Floor B&B</div>
+      <div class="hotel-addr">📍 Smolna 16, 01-519 Warszawa &nbsp;<a href="https://www.google.com/maps/search/?api=1&query=Smolna+16+Warszawa" target="_blank" class="map-btn">地圖</a></div>
+      <div class="hotel-dates">
+        <div class="hotel-date-item"><div class="hotel-date-label">入住日期</div><div class="hotel-date-val">2026/06/13（六）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">退房日期</div><div class="hotel-date-val">2026/06/16（二）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-in</div><div class="hotel-date-val">15:00</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-out</div><div class="hotel-date-val">11:00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-num">2</div>
+    <div class="hotel-body">
+      <div class="hotel-city">克拉科夫 · Kraków</div>
+      <div class="hotel-name">斯派凱公園古典酒店</div>
+      <div class="hotel-addr">📍 plac Szczepański 2, 31-011 Kraków &nbsp;<a href="https://www.google.com/maps/search/?api=1&query=plac+Szczepanski+2+Krakow" target="_blank" class="map-btn">地圖</a></div>
+      <div class="hotel-dates">
+        <div class="hotel-date-item"><div class="hotel-date-label">入住日期</div><div class="hotel-date-val">2026/06/16（二）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">退房日期</div><div class="hotel-date-val">2026/06/19（五）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-in</div><div class="hotel-date-val">15:00</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-out</div><div class="hotel-date-val">11:00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-num">3</div>
+    <div class="hotel-body">
+      <div class="hotel-city">格但斯克 · Gdańsk</div>
+      <div class="hotel-name">Hotel Wolne Miasto</div>
+      <div class="hotel-addr">📍 Świętego Ducha 2, 80-834 Gdańsk &nbsp;<a href="https://www.google.com/maps/search/?api=1&query=Swietego+Ducha+2+Gdansk" target="_blank" class="map-btn">地圖</a></div>
+      <div class="hotel-dates">
+        <div class="hotel-date-item"><div class="hotel-date-label">入住日期</div><div class="hotel-date-val">2026/06/19（五）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">退房日期</div><div class="hotel-date-val">2026/06/22（一）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-in</div><div class="hotel-date-val">14:00</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-out</div><div class="hotel-date-val">12:00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-num">4</div>
+    <div class="hotel-body">
+      <div class="hotel-city">華沙 · Warsaw</div>
+      <div class="hotel-name">Air Hotel</div>
+      <div class="hotel-addr">📍 Aleja Krakowska 42, 02-284 Warszawa &nbsp;<a href="https://www.google.com/maps/search/?api=1&query=Aleja+Krakowska+42+Warszawa" target="_blank" class="map-btn">地圖</a></div>
+      <div class="hotel-dates">
+        <div class="hotel-date-item"><div class="hotel-date-label">入住日期</div><div class="hotel-date-val">2026/06/22（一）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">退房日期</div><div class="hotel-date-val">2026/06/23（二）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-in</div><div class="hotel-date-val">14:00</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-out</div><div class="hotel-date-val">12:00</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========== ITINERARY ========== -->
+<div id="page-itinerary" style="display:none">
+<div class="info-section visible">
+  <div class="section-header">
+    <div class="section-tag">Daily Schedule</div>
+    <h2 class="section-title">每日行程</h2>
+  </div>
+  
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 1</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/13（六）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">前往民宿 4th Floor B&B</div>
+            <div class="spot-meta">地址：Smolna 16, Warszawa &nbsp;<a href="https://www.google.com/maps/search/?api=1&query=Smolna+16+Warszawa" target="_blank" class="map-btn">地圖</a></div>
+            
+          </div>
+        </li></ul>
+          <div class="transport-tag">公車或 Bolt</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 2</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/14（日）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">瓦津基宮</div>
+            <div class="spot-meta">Agrykola 1, Warszawa｜營業時間10:00–18:00</div>
+            <span class="spot-ticket">門票60 PLN</span>
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">2</div>
+          <div class="spot-content">
+            <div class="spot-name">聖十字教堂</div>
+            <div class="spot-meta">Krakowskie Przedmieście 3｜營業時間06:00–20:00</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">3</div>
+          <div class="spot-content">
+            <div class="spot-name">華沙大學圖書館天空花園</div>
+            <div class="spot-meta">Dobra 56/66｜營業時間07:00–01:00</div>
+            
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早餐</div><div class="meal-name">Green Caffè Nero</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">午餐</div><div class="meal-name">Sirenka</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">GOŚCINIEC Polskie Pierogi</div></div></div></div>
+        <div class="transport-tag">公車 & 步行</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 3</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/15（一）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">波蘭猶太人歷史博物館</div>
+            <div class="spot-meta">Mordechaja Anielewicza 6｜營業時間10:00–18:00</div>
+            <span class="spot-ticket">門票45 PLN</span>
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">2</div>
+          <div class="spot-content">
+            <div class="spot-name">華沙甕城</div>
+            <div class="spot-meta">Nowomiejska 15/17</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">3</div>
+          <div class="spot-content">
+            <div class="spot-name">聖若翰洗者聖殿總主教座堂</div>
+            <div class="spot-meta">Świętojańska 8｜營業時間06:30–20:00</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">4</div>
+          <div class="spot-content">
+            <div class="spot-name">皇家城堡</div>
+            <div class="spot-meta">plac Zamkowy 4</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">5</div>
+          <div class="spot-content">
+            <div class="spot-name">聖安妮教堂</div>
+            <div class="spot-meta">Krakowskie Przedmieście 68｜營業時間07:00–19:00</div>
+            
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早餐</div><div class="meal-name">Airbnb 自理</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">午餐</div><div class="meal-name">Spice & You</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">Restauracja Giovanni Rubino</div></div></div></div>
+        <div class="transport-tag">公車 & 步行</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 4</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/16（二）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">搭火車前往克拉科夫 EIP 5300</div>
+            <div class="spot-meta">08:40 → 11:37</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">2</div>
+          <div class="spot-content">
+            <div class="spot-name">老城地下博物館</div>
+            <div class="spot-meta">Rynek Główny 1｜營業時間10:00–15:00</div>
+            <span class="spot-ticket">週二免費 </span>
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">3</div>
+          <div class="spot-content">
+            <div class="spot-name">紡織會館</div>
+            <div class="spot-meta">Rynek Główny 3｜營業時間10:00–18:00</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">4</div>
+          <div class="spot-content">
+            <div class="spot-name">聖母聖殿</div>
+            <div class="spot-meta">plac Mariacki 5｜營業時間11:30–18:00</div>
+            <span class="spot-ticket">門票20 PLN</span>
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早餐</div><div class="meal-name">Airbnb 自理</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">午餐</div><div class="meal-name">Żarówka Cafe</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">Tandoori Flame</div></div></div></div>
+        <div class="transport-tag">火車 & 步行</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 5</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/17（三）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">維利奇卡鹽礦</div>
+            <div class="spot-meta">Daniłowicza 10, Wieliczka｜營業時間08:00–18:00</div>
+            <span class="spot-ticket">門票159 PLN｜10:00 導覽</span>
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">2</div>
+          <div class="spot-content">
+            <div class="spot-name">瓦維爾城堡</div>
+            <div class="spot-meta">Wawel 5, Kraków｜營業時間09:00–17:00</div>
+            <span class="spot-ticket">門票22–35 PLN</span>
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">3</div>
+          <div class="spot-content">
+            <div class="spot-name">聖伯多祿聖保祿堂</div>
+            <div class="spot-meta">Grodzka 52A｜營業時間10:00–17:00</div>
+            
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早餐</div><div class="meal-name">Airbnb 自理</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">午餐</div><div class="meal-name">Sztolnia Wieliczka</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">KuKu Taiwanese</div></div></div></div>
+        <div class="transport-tag">火車 & 步行</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 6</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/18（四）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">奧斯威辛集中營</div>
+            <div class="spot-meta">Więźniów Oświęcimia 55</div>
+            <span class="spot-ticket">門票150 PLN｜10:30 導覽</span>
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早餐</div><div class="meal-name">Airbnb 自理</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">午餐</div><div class="meal-name">自理</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">Taj Kraków Stare Miasto</div></div></div></div>
+        <div class="transport-tag">公車</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 7</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/19（五）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">Szeroka 廣場</div>
+            <div class="spot-meta">31-052 Kraków</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">2</div>
+          <div class="spot-content">
+            <div class="spot-name">舊猶太會堂</div>
+            <div class="spot-meta">Szeroka 24｜營業時間09:00–17:00</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">3</div>
+          <div class="spot-content">
+            <div class="spot-name">聖母聖體聖殿</div>
+            <div class="spot-meta">Bożego Ciała 26｜營業時間07:30–18:30</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">4</div>
+          <div class="spot-content">
+            <div class="spot-name">新廣場</div>
+            <div class="spot-meta">plac Nowy 4B｜營業時間07:00–02:00</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">5</div>
+          <div class="spot-content">
+            <div class="spot-name">搭飛機前往格但斯克 FR237</div>
+            <div class="spot-meta">19:10 KRK → 20:20 GDN｜16:00 出發去機場</div>
+            
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早午餐</div><div class="meal-name">Charlotte</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">機場內享用</div></div></div></div>
+        <div class="transport-tag">電車、步行 & 飛機</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 8</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/20（六）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">Wojtek 士兵熊雕像</div>
+            <div class="spot-meta">Sopot</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">2</div>
+          <div class="spot-content">
+            <div class="spot-name">Krzywy Domek 哈哈屋</div>
+            <div class="spot-meta">Bohaterów Monte Cassino 53, Sopot</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">3</div>
+          <div class="spot-content">
+            <div class="spot-name">金門</div>
+            <div class="spot-meta">Długa 1, Gdańsk｜穿過即為皇家大道</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">4</div>
+          <div class="spot-content">
+            <div class="spot-name">聖母瑪利亞教堂</div>
+            <div class="spot-meta">Podkramarska 5｜營業時間08:00–17:00</div>
+            <span class="spot-ticket">登塔門票 18 PLN</span>
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">5</div>
+          <div class="spot-content">
+            <div class="spot-name">琥珀街&摩特拉瓦河岸</div>
+            <div class="spot-meta">Gdańsk 老城</div>
+            
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早餐</div><div class="meal-name">飯店內享用</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">午餐</div><div class="meal-name">Bar Przystań</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">Restauracja Kubicki</div></div></div></div>
+        <div class="transport-tag">火車&步行</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 9</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/21（日）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">馬爾堡城堡</div>
+            <div class="spot-meta">Starościńska 1, Malbork｜營業時間09:00–20:00</div>
+            <span class="spot-ticket">門票80 PLN</span>
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">2</div>
+          <div class="spot-content">
+            <div class="spot-name">Forum Gdańsk 購物中心</div>
+            <div class="spot-meta">Targ Sienny 7｜營業時間09:00–21:00</div>
+            
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早餐</div><div class="meal-name">飯店內享用</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">午餐</div><div class="meal-name">Ristorante I Pazzi</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">Restauracja Pueblo</div></div></div></div>
+        <div class="transport-tag">火車 & 步行</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 10</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/22（一）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">琥珀博物館</div>
+            <div class="spot-meta">Wielkie Młyny 16, Gdańsk｜營業時間11:00–21:30</div>
+            <span class="spot-ticket">週一免費 </span>
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">2</div>
+          <div class="spot-content">
+            <div class="spot-name">琥珀祭壇教堂</div>
+            <div class="spot-meta">Profesorska 17｜營業時間10:00–18:30</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">3</div>
+          <div class="spot-content">
+            <div class="spot-name">搭火車前往華沙 EIP 5306</div>
+            <div class="spot-meta">14:55 → 17:31</div>
+            
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早餐</div><div class="meal-name">飯店內享用</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">午餐</div><div class="meal-name">Swojski Smak</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">Okęcie Park</div></div></div></div>
+        <div class="transport-tag">步行 & 火車</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 11</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/23（二）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">搭乘飯店接駁前往機場</div>
+            <div class="spot-meta"></div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">2</div>
+          <div class="spot-content">
+            <div class="spot-name">LO223 WAW → VIE  07:15</div>
+            <div class="spot-meta">轉機 2h 50m</div>
+            
+          </div>
+        </li>
+        <li class="spot-item">
+          <div class="spot-num">3</div>
+          <div class="spot-content">
+            <div class="spot-name">CI64 VIE → TPE  11:25</div>
+            <div class="spot-meta">抵達 +1 05:30</div>
+            
+          </div>
+        </li></ul>
+        <div class="meal-row"><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">早餐</div><div class="meal-name">機場內享用</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">午餐</div><div class="meal-name">機上</div></div></div><div class="meal-badge"><span class="meal-icon"></span><div class="meal-info"><div class="meal-type">晚餐</div><div class="meal-name">機上</div></div></div></div>
+        <div class="transport-tag">飯店接駁 & 飛機</div>
+      </div>
+    </div>
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-num">DAY 12</span>
+        <span class="day-title"></span>
+        <span class="day-date">2026/06/24（三）</span>
+        <span class="day-chevron">▼</span>
+      </div>
+      <div class="day-body">
+        <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-num">1</div>
+          <div class="spot-content">
+            <div class="spot-name">回到溫暖的家</div>
+            <div class="spot-meta">感謝這一趟美好的波蘭家族旅行！</div>
+            
+          </div>
+        </li></ul>
+        
+        
+      </div>
+    </div>
+</div>
+</div>
+
+<!-- ========== NOTES ========== -->
+<div id="page-notes" style="display:none">
+<div class="info-section visible">
+  <div class="section-header">
+    <div class="section-tag">Important Notes</div>
+    <h2 class="section-title">注意事項</h2>
+  </div>
+
+  <div class="note-card">
+    <div class="note-title">行動電源攜帶規定</div>
+    <div class="note-body">
+      每位旅客限隨身攜帶 2 個標示清晰且能量在 100Wh 以下的行動電源。<br>
+      依規定禁止托運且航程中不得使用，登機後請統一放置於上方置物櫃中
+  </div>
+</div>
+
+  <div class="note-card">
+    <div class="note-title">維利奇卡鹽礦參觀提醒</div>
+    <div class="note-body">地底溫度約 16–18°C，請務必攜帶外套。</div>
+  </div>
+
+  <div class="note-card">
+    <div class="note-title">波蘭貨幣</div>
+    <div class="note-body">波蘭使用 <strong>波蘭茲羅提（PLN）</strong>。主要景點及餐廳大多接受信用卡。</div>
+  </div>
+
+  
+</div>
+</div>
+
+<script>
+const PAGES = ['home','transport','hotel','itinerary','notes'];
+
+// Make showSection global so onclick="showSection(...)" in HTML can call it
+window.showSection = function(name, btn) {
+  PAGES.forEach(function(p) {
+    var el = document.getElementById('page-' + p);
+    if (el) el.style.display = 'none';
+  });
+  var target = document.getElementById('page-' + name);
+  if (target) target.style.display = 'block';
+
+  document.querySelectorAll('.nav-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+  // ── Day accordion ──
+  document.querySelectorAll('.day-header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      var body = header.nextElementSibling;
+      var isOpen = body.classList.contains('open');
+      body.classList.toggle('open', !isOpen);
+      header.classList.toggle('open', !isOpen);
+    });
+  });
+
+  // ── Scroll fade-in ──
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(function(el) {
+    observer.observe(el);
+  });
+
+  // ── Init: show home, hide others ──
+  PAGES.forEach(function(p) {
+    var el = document.getElementById('page-' + p);
+    if (el) el.style.display = (p === 'home') ? 'block' : 'none';
+  });
+  var firstBtn = document.querySelector('.nav-btn');
+  if (firstBtn) firstBtn.classList.add('active');
+});
+</script>
+</body>
+</html>
